@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Costing - LMS DOXC</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .home-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            color: #667eea;
+            padding: 12px 20px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .summary-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .summary-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .summary-card h3 {
+            color: #667eea;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .summary-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .module-card {
+            background: #f8f9fa;
+            border-left: 5px solid #667eea;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .module-name {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .module-slides {
+            background: #667eea;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .features-list li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .features-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .cost-breakdown {
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .cost-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cost-table thead {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .cost-table th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .cost-table td {
+            padding: 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .cost-table tbody tr:hover {
+            background: #f5f7fa;
+        }
+
+        .cost-table .module-col {
+            font-weight: 600;
+            color: #667eea;
+        }
+
+        .cost-table .hours-col {
+            text-align: center;
+        }
+
+        .cost-table .rate-col {
+            text-align: right;
+        }
+
+        .cost-table .total-col {
+            text-align: right;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            margin-top: 30px;
+            border-radius: 15px;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .total-row.final {
+            font-size: 1.8rem;
+            font-weight: 700;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            margin-top: 20px;
+        }
+
+        .pricing-note {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 5px;
+        }
+
+        .pricing-note h4 {
+            color: #856404;
+            margin-bottom: 10px;
+        }
+
+        .pricing-note p {
+            color: #856404;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .module-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .cost-table {
+                font-size: 0.9rem;
+            }
+
+            .cost-table th,
+            .cost-table td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="index.html" class="home-btn">← Home</a>
+
+    <div class="container">
+        <div class="header">
+            <h1>📊 Project Costing Analysis</h1>
+            <p>Learning Management System (LMS) - Complete Feature Breakdown</p>
+        </div>
+
+        <div class="content">
+            <!-- Summary Section -->
+            <div class="summary-section">
+                <h2 style="color: #667eea; margin-bottom: 20px;">Project Overview</h2>
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>Total Modules</h3>
+                        <div class="value">4</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Slides</h3>
+                        <div class="value">114</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>Total Features</h3>
+                        <div class="value">200+</div>
+                    </div>
+                    <div class="summary-card">
+                        <h3>User Roles</h3>
+                        <div class="value">4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Module -->
+            <div class="section">
+                <h2 class="section-title">1. Admin Module (68 Slides)</h2>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Authentication & Dashboard</span>
+                        <span class="module-slides">2 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Admin Login with Email/Password</li>
+                        <li>Remember Me functionality</li>
+                        <li>Dashboard with Statistics (Students, Teachers, Classes, Sections)</li>
+                        <li>Fees Collection Charts (Monthly Data)</li>
+                        <li>Financial Summaries (Today, Month, Total)</li>
+                        <li>Event Calendar & Recent Activities</li>
+                        <li>Global Search Functionality</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Teachers Management</span>
+                        <span class="module-slides">3 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Teachers List with Search & Filter</li>
+                        <li>Add Teacher Form (Complete Profile)</li>
+                        <li>Edit Teacher Information</li>
+                        <li>Delete Teacher</li>
+                        <li>Attendance & Activity Tracking</li>
+                        <li>Pagination & Export Options</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Students Management</span>
+                        <span class="module-slides">3 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Students List with Advanced Search</li>
+                        <li>Filter by Status, Class, Section</li>
+                        <li>Add Student Form (Complete Profile)</li>
+                        <li>Edit Student Information</li>
+                        <li>Export/Import Excel Functionality</li>
+                        <li>Student Result & Fees Management</li>
+                        <li>Photo Upload & Profile Management</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Parents Management</span>
+                        <span class="module-slides">2 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Parents List with Search</li>
+                        <li>Add/Edit Parent Information</li>
+                        <li>Link Parents to Students</li>
+                        <li>Parent Contact Management</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Fees Management</span>
+                        <span class="module-slides">5+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Fees Collection Dashboard</li>
+                        <li>Add Fees Payment</li>
+                        <li>Fees Payment History</li>
+                        <li>Fees Structure Management</li>
+                        <li>Payment Receipt Generation</li>
+                        <li>Pending Fees Tracking</li>
+                        <li>Transport & Library Fees</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Attendance Management</span>
+                        <span class="module-slides">4+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Student Attendance Tracking</li>
+                        <li>Teacher Attendance Management</li>
+                        <li>Daily/Monthly Attendance Reports</li>
+                        <li>Attendance Calendar View</li>
+                        <li>Absent/Present Statistics</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Classes & Sections</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Class Management (Add/Edit/Delete)</li>
+                        <li>Section Management</li>
+                        <li>Class-Section Assignment</li>
+                        <li>Student-Class Assignment</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Subjects Management</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Subject List & Management</li>
+                        <li>Add/Edit Subjects</li>
+                        <li>Subject-Teacher Assignment</li>
+                        <li>Subject-Class Mapping</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Timetable Management</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Create Weekly Timetable</li>
+                        <li>Time Slot Management</li>
+                        <li>Subject-Period Assignment</li>
+                        <li>Room/Classroom Assignment</li>
+                        <li>Timetable View & Print</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Exams & Results</span>
+                        <span class="module-slides">5+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Exam Schedule Management</li>
+                        <li>Result Entry System</li>
+                        <li>Grade Management</li>
+                        <li>Result Reports & Analytics</li>
+                        <li>Marksheet Generation</li>
+                        <li>Result Publishing</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Notices & Events</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Create & Manage Notices</li>
+                        <li>Event Calendar Management</li>
+                        <li>Notice Publishing</li>
+                        <li>Event Scheduling</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Reports & Analytics</span>
+                        <span class="module-slides">5+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Student Reports</li>
+                        <li>Teacher Reports</li>
+                        <li>Financial Reports</li>
+                        <li>Attendance Reports</li>
+                        <li>Performance Analytics</li>
+                        <li>Export Reports (PDF/Excel)</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Settings & Configuration</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>System Settings</li>
+                        <li>User Management</li>
+                        <li>Role & Permission Management</li>
+                        <li>School Information Setup</li>
+                        <li>Academic Year Management</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Teacher Module -->
+            <div class="section">
+                <h2 class="section-title">2. Teacher Module (21 Slides)</h2>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Authentication & Dashboard</span>
+                        <span class="module-slides">2 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Teacher Login System</li>
+                        <li>Dashboard with Statistics</li>
+                        <li>My Students Overview</li>
+                        <li>My Classes Summary</li>
+                        <li>Today's Schedule View</li>
+                        <li>Weekly Timetable Display</li>
+                        <li>Clock In/Clock Out Functionality</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Student Management</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View My Students List</li>
+                        <li>Student Profile View</li>
+                        <li>Search & Filter Students</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Attendance Management</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Mark Student Attendance</li>
+                        <li>Daily Attendance Entry</li>
+                        <li>Attendance History View</li>
+                        <li>Attendance Reports</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Timetable & Schedule</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Personal Timetable</li>
+                        <li>Weekly Schedule Display</li>
+                        <li>Class Period Management</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Exams & Results</span>
+                        <span class="module-slides">4+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Exam Schedule</li>
+                        <li>Enter Student Marks</li>
+                        <li>Result Entry System</li>
+                        <li>View Results</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Notices & Communication</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View School Notices</li>
+                        <li>Event Calendar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Student Module -->
+            <div class="section">
+                <h2 class="section-title">3. Student Module (16 Slides)</h2>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Authentication & Dashboard</span>
+                        <span class="module-slides">2 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Student Login System</li>
+                        <li>Personalized Dashboard</li>
+                        <li>Welcome Card with Student Info</li>
+                        <li>Attendance Summary Widget</li>
+                        <li>Fees Status Widget</li>
+                        <li>Notices Summary</li>
+                        <li>Quiz Progress Chart</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Timetable</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Personal Timetable</li>
+                        <li>Weekly Schedule Display</li>
+                        <li>Subject & Teacher Information</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Attendance</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Attendance Records</li>
+                        <li>Monthly Attendance Report</li>
+                        <li>Attendance Percentage</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Fees</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Fees Status</li>
+                        <li>Payment History</li>
+                        <li>Pending Fees Information</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Results & Exams</span>
+                        <span class="module-slides">3+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Exam Schedule</li>
+                        <li>View Results</li>
+                        <li>Marksheet Display</li>
+                        <li>Grade Information</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Notices & Events</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View School Notices</li>
+                        <li>Event Calendar</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Parent Module -->
+            <div class="section">
+                <h2 class="section-title">4. Parent Module (9 Slides)</h2>
+                
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Authentication & Dashboard</span>
+                        <span class="module-slides">2 Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>Parent Login System</li>
+                        <li>Dashboard Overview</li>
+                        <li>Child Information Display</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Child Progress</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Child's Academic Progress</li>
+                        <li>Attendance Monitoring</li>
+                        <li>Performance Reports</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Fees Management</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View Fees Status</li>
+                        <li>Payment History</li>
+                        <li>Pending Fees Information</li>
+                    </ul>
+                </div>
+
+                <div class="module-card">
+                    <div class="module-header">
+                        <span class="module-name">Communication</span>
+                        <span class="module-slides">2+ Slides</span>
+                    </div>
+                    <ul class="features-list">
+                        <li>View School Notices</li>
+                        <li>Event Information</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Cost Breakdown -->
+            <div class="section">
+                <h2 class="section-title">💰 Development Cost Breakdown</h2>
+                
+                <div class="cost-breakdown">
+                    <table class="cost-table">
+                        <thead>
+                            <tr>
+                                <th>Module/Feature</th>
+                                <th class="hours-col">Hours</th>
+                                <th class="rate-col">Rate/Hour (₹)</th>
+                                <th class="total-col">Total (₹)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="module-col">Admin Module - Authentication & Dashboard</td>
+                                <td class="hours-col">40</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">3,360</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Teachers Management</td>
+                                <td class="hours-col">35</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,940</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Students Management</td>
+                                <td class="hours-col">40</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">3,360</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Parents Management</td>
+                                <td class="hours-col">20</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">1,680</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Fees Management</td>
+                                <td class="hours-col">45</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">3,780</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Attendance Management</td>
+                                <td class="hours-col">35</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,940</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Classes & Sections</td>
+                                <td class="hours-col">25</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,100</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Subjects Management</td>
+                                <td class="hours-col">20</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">1,680</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Timetable Management</td>
+                                <td class="hours-col">35</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,940</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Exams & Results</td>
+                                <td class="hours-col">45</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">3,780</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Notices & Events</td>
+                                <td class="hours-col">25</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,100</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Reports & Analytics</td>
+                                <td class="hours-col">50</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">4,200</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Admin Module - Settings & Configuration</td>
+                                <td class="hours-col">30</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,520</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Teacher Module - Complete</td>
+                                <td class="hours-col">80</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">6,720</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Student Module - Complete</td>
+                                <td class="hours-col">60</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">5,040</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Parent Module - Complete</td>
+                                <td class="hours-col">35</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,940</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Database Design & Setup</td>
+                                <td class="hours-col">40</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">3,360</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">API Development & Integration</td>
+                                <td class="hours-col">50</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">4,200</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">UI/UX Design & Responsive Layout</td>
+                                <td class="hours-col">60</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">5,040</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Testing & Quality Assurance</td>
+                                <td class="hours-col">50</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">4,200</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Deployment & Server Setup</td>
+                                <td class="hours-col">20</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">1,680</td>
+                            </tr>
+                            <tr>
+                                <td class="module-col">Documentation & Training</td>
+                                <td class="hours-col">25</td>
+                                <td class="rate-col">84</td>
+                                <td class="total-col">2,100</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="total-section">
+                    <div class="total-row">
+                        <span>Subtotal (Development Hours)</span>
+                        <span>805 Hours</span>
+                    </div>
+                    <div class="total-row">
+                        <span>Subtotal (Development Cost)</span>
+                        <span>₹ 67,797</span>
+                    </div>
+                    <div class="total-row">
+                        <span>GST (18%)</span>
+                        <span>₹ 12,203</span>
+                    </div>
+                    <div class="total-row final">
+                        <span>Total Project Cost</span>
+                        <span>₹ 80,000</span>
+                    </div>
+                </div>
+
+                <div class="pricing-note">
+                    <h4>📝 Pricing Notes:</h4>
+                    <p>
+                        • Development rate: ₹84 per hour (calculated based on total project cost)<br>
+                        • Total development hours: 805 hours (approximately 4-5 months for a team of 2-3 developers)<br>
+                        • Cost includes: Frontend, Backend, Database, API, Testing, Deployment<br>
+                        • Additional costs (not included): Server hosting, Domain, SSL Certificate, Third-party integrations<br>
+                        • Maintenance & Support: 20% of project cost annually (₹16,000/year)<br>
+                        • Payment terms: 30% advance, 40% on milestone completion, 30% on final delivery
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
